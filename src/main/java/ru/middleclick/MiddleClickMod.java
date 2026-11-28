@@ -13,31 +13,24 @@ public class MiddleClickMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // Регистрируем кнопки в настройках (по умолчанию средняя кнопка мыши)
         pearlKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.middleclick.pearl",
-                InputUtil.Type.MOUSE,
-                GLFW.GLFW_MOUSE_BUTTON_MIDDLE,
-                "category.middleclick"
+                "key.middleclick.pearl", InputUtil.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, "category.middleclick"
         ));
 
         friendKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.middleclick.friend",
-                InputUtil.Type.MOUSE,
-                GLFW.GLFW_MOUSE_BUTTON_MIDDLE,
-                "category.middleclick"
+                "key.middleclick.friend", InputUtil.Type.MOUSE, GLFW.GLFW_MOUSE_BUTTON_MIDDLE, "category.middleclick"
         ));
 
-        // Слушаем нажатия каждый тик
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
 
-            // Обработка кнопки "Бросить перл"
+            // Обработка тика для перла (чтобы не кикало)
+            PearlManager.onTick();
+
             while (pearlKey.wasPressed()) {
                 PearlManager.requestPearl();
             }
 
-            // Обработка кнопки "Добавить в друзья"
             while (friendKey.wasPressed()) {
                 FriendManager.onKeyPressed();
             }
