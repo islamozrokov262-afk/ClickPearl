@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "middleclick",
+  "version": "1.0.0",
+  "name": "Middle Click Actions",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["ru.middleclick.MiddleClickMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.6",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
